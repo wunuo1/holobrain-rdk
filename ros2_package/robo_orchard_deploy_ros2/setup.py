@@ -42,7 +42,6 @@ setup(
     maintainer_email="yiwei.jin@horizon.auto",
     description="A ROS2 package for manipulation algorithms deployment in real robot.",  # noqa E501
     license="Apache-2.0",
-    tests_require=["pytest"],
     entry_points={
         "console_scripts": [
             "sync_node = robo_orchard_deploy_ros2.node.sync_node:main",

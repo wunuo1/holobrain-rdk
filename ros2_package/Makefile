@@ -6,7 +6,7 @@ PIP_ARGS =
 # --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 # --packages-select my_package to select a specific package
 
-build_args := --cmake-args -DCMAKE_BUILD_TYPE=Release --merge-install --symlink-install
+build_args :=  --merge-install --symlink-install --cmake-args " -DCMAKE_BUILD_TYPE=Release"
 
 extra_args :=
 

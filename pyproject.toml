@@ -33,9 +33,9 @@ exclude = [
     "dummy/*",
     "*.pyi",
     "*_pb2.py",
-    "python/robo_orchard_core",
-    "python/robo_orchard_schemas/",
-    "python/robo_orchard_lab/",
+#    "python/robo_orchard_core",
+#    "python/robo_orchard_schemas/",
+#    "python/robo_orchard_lab/",
 ]
 
 # Same as Black.

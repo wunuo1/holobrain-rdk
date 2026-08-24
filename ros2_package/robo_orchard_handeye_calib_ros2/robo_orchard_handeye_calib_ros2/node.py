@@ -115,7 +115,7 @@ class CalibrationNode(Node):
                 ee_pose_timestamp.sec + ee_pose_timestamp.nanosec / 1e9
             )
 
-            decay_threshold = 0.1
+            decay_threshold = 1
             if (
                 abs(aruco_pose_time - current_time) > decay_threshold
                 or abs(ee_pose_time - current_time) > decay_threshold

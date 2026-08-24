@@ -4,32 +4,32 @@ options:
   history-limit: 100000
 
 environment:
-  DOCKER_NAME: holobrain
-  DOCKER_VENV_PATH: /home/users/$USER/venv/robot-venv
-  DOCKER_ROBO_ORCHARD_PATH: /home/users/$USER/code/RoboOrchard
+  # DOCKER_NAME: holobrain
+  # DOCKER_VENV_PATH: /home/users/$USER/venv/robot-venv
+  DOCKER_ROBO_ORCHARD_PATH: /root/VLA/holobrain/RoboOrchard
   # camera serial number.
-  LEFT_WRIST_CAMERA_SERIAL_NO: "233522070652"
-  RIGHT_WRIST_CAMERA_SERIAL_NO: "243322074840"
-  ENV_CENTER_CAMERA_SERIAL_NO: "242222071855"
+  LEFT_WRIST_CAMERA_SERIAL_NO: "318523150471"
+  RIGHT_WRIST_CAMERA_SERIAL_NO: "349643060616"
+  ENV_CENTER_CAMERA_SERIAL_NO: "938223020298"
   # Default HoloBrain launch scripts target ALOHA. Set to "pico" to use
   # teleop/pico_dagger.sh and vr_orchestrator services.
   TELEOP_SOURCE: "aloha"
   # Required by teleop/pico_dagger.sh.
   PIPER_URDF_PATH: ""
 
-shell_command_before:
-  - docker exec -it
-    -e TERM=xterm-256color
-    -e DOCKER_VENV_PATH="$DOCKER_VENV_PATH"
-    -e DOCKER_ROBO_ORCHARD_PATH="$DOCKER_ROBO_ORCHARD_PATH"
-    -e LEFT_WRIST_CAMERA_SERIAL_NO="$LEFT_WRIST_CAMERA_SERIAL_NO"
-    -e RIGHT_WRIST_CAMERA_SERIAL_NO="$RIGHT_WRIST_CAMERA_SERIAL_NO"
-    -e ENV_CENTER_CAMERA_SERIAL_NO="$ENV_CENTER_CAMERA_SERIAL_NO"
-    -e TELEOP_SOURCE="$TELEOP_SOURCE"
-    -e PIPER_URDF_PATH="$PIPER_URDF_PATH"
-    $DOCKER_NAME /bin/bash
-  - source $DOCKER_VENV_PATH/bin/activate && source $DOCKER_ROBO_ORCHARD_PATH/ros2_package/install/setup.bash
-  - git config --global --add safe.directory $DOCKER_ROBO_ORCHARD_PATH
+# shell_command_before:
+#   - docker exec -it
+#     -e TERM=xterm-256color
+#     -e DOCKER_VENV_PATH="$DOCKER_VENV_PATH"
+#     -e DOCKER_ROBO_ORCHARD_PATH="$DOCKER_ROBO_ORCHARD_PATH"
+#     -e LEFT_WRIST_CAMERA_SERIAL_NO="$LEFT_WRIST_CAMERA_SERIAL_NO"
+#     -e RIGHT_WRIST_CAMERA_SERIAL_NO="$RIGHT_WRIST_CAMERA_SERIAL_NO"
+#     -e ENV_CENTER_CAMERA_SERIAL_NO="$ENV_CENTER_CAMERA_SERIAL_NO"
+#     -e TELEOP_SOURCE="$TELEOP_SOURCE"
+#     -e PIPER_URDF_PATH="$PIPER_URDF_PATH"
+#     $DOCKER_NAME /bin/bash
+#   - source $DOCKER_VENV_PATH/bin/activate && source $DOCKER_ROBO_ORCHARD_PATH/ros2_package/install/setup.bash
+#   - git config --global --add safe.directory $DOCKER_ROBO_ORCHARD_PATH
 windows:
   - window_name: basic service
     layout: tiled

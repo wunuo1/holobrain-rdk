@@ -59,8 +59,6 @@ def set_manifest():
     manifest_file.write(
         f"""
 recursive-include {package_name} *.py
-recursive-exclude {package_name} *.pyc
-recursive-include resource *.json
 exclude resource/{package_name}
 """
     )
@@ -120,7 +118,6 @@ setup(
     maintainer_email="hongyu.xie@horizon.auto",
     description="The ros2 package of pico data bridge.",
     license="Apache-2.0",
-    tests_require=["pytest"],
     entry_points={
         "console_scripts": [
             "pico_bridge = robo_orchard_teleop_ros2.bridge.pico.node:main",  # noqa: E501

@@ -54,8 +54,6 @@ def set_manifest():
     manifest_file.write(
         f"""
 recursive-include {package_name} *.py
-recursive-exclude {package_name} *.pyc
-recursive-include resource *.json
 exclude resource/{package_name}
 """
     )
@@ -115,7 +113,6 @@ setup(
     maintainer_email="hongyu.xie@horizon.auto",
     description="The ros2 package of piper control.",
     license="Apache-2.0",
-    tests_require=["pytest"],
     entry_points={
         "console_scripts": [
             "aloha_raw_ctrl = robo_orchard_piper_ros2.aloha_raw:main",  # noqa: E501

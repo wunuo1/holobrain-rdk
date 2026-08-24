@@ -63,9 +63,9 @@ def _make_ros_bridge_config(teleop_source: str) -> ROSBridgeCfg:
                 "/robot/right_master/enable_ctrl",
             ],
             reset_arm_service_name=[
-                "/robot/left_master/reset_ctrl",
+                # "/robot/left_master/reset_ctrl",
                 "/robot/left/reset_ctrl",
-                "/robot/right_master/reset_ctrl",
+                # "/robot/right_master/reset_ctrl",
                 "/robot/right/reset_ctrl",
             ],
         )

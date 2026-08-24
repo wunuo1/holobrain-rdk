@@ -31,11 +31,11 @@ def generate_launch_description():
         default_value="/left_algo_cmd",
         description="Algorithm command topic for the left arm.",
     )
-    left_master_can_port_arg = DeclareLaunchArgument(
-        "left_master_can_port",
-        default_value="can_left_mst",
-        description="CAN port for the left master arm.",
-    )
+    # left_master_can_port_arg = DeclareLaunchArgument(
+    #     "left_master_can_port",
+    #     default_value="can_left_mst",
+    #     description="CAN port for the left master arm.",
+    # )
     left_slave_can_port_arg = DeclareLaunchArgument(
         "left_slave_can_port",
         default_value="can_left",
@@ -47,11 +47,11 @@ def generate_launch_description():
         default_value="/right_algo_cmd",
         description="Algorithm command topic for the right arm.",
     )
-    right_master_can_port_arg = DeclareLaunchArgument(
-        "right_master_can_port",
-        default_value="can_right_mst",
-        description="CAN port for the right master arm.",
-    )
+    # right_master_can_port_arg = DeclareLaunchArgument(
+    #     "right_master_can_port",
+    #     default_value="can_right_mst",
+    #     description="CAN port for the right master arm.",
+    # )
     right_slave_can_port_arg = DeclareLaunchArgument(
         "right_slave_can_port",
         default_value="can_right",
@@ -63,11 +63,11 @@ def generate_launch_description():
         default_value="true",
         description="Whether enable mit control mode or not.",
     )
-    enable_master_mit_control_mode_arg = DeclareLaunchArgument(
-        "enable_master_mit_control_mode",
-        default_value="true",
-        description="Whether enable mit control mode or not.",
-    )
+    # enable_master_mit_control_mode_arg = DeclareLaunchArgument(
+    #     "enable_master_mit_control_mode",
+    #     default_value="true",
+    #     description="Whether enable mit control mode or not.",
+    # )
     left_reset_joint_position_arg = DeclareLaunchArgument(
         "left_reset_joint_position",
         default_value="[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]",
@@ -169,30 +169,30 @@ def generate_launch_description():
     )
 
     # 2. Aloha Hardware Controller Node
-    left_master_controller_node = Node(
-        package="robo_orchard_piper_ros2",
-        executable="single_ctrl",
-        name="robot_left_master_controller",
-        namespace="/robot/left_master",
-        output="screen",
-        emulate_tty=True,
-        parameters=[
-            {
-                "can_port": LaunchConfiguration("left_master_can_port"),
-                "auto_enable_arm_ctrl": True,
-                "gripper_exist": True,
-                "enable_mit_ctrl": LaunchConfiguration(
-                    "enable_master_mit_control_mode"
-                ),
-            }
-        ],
-        remappings=[
-            ("/robot/left_master/joint_cmd", "/robot/left/joint_cmd"),
-            ("/robot/left_master/status", "/master/status_left"),
-            ("/robot/left_master/ee_pose", "/master/end_pose_left"),
-            ("/robot/left_master/joint_state", "/master/joint_left"),
-        ],
-    )
+    # left_master_controller_node = Node(
+    #     package="robo_orchard_piper_ros2",
+    #     executable="single_ctrl",
+    #     name="robot_left_master_controller",
+    #     namespace="/robot/left_master",
+    #     output="screen",
+    #     emulate_tty=True,
+    #     parameters=[
+    #         {
+    #             "can_port": LaunchConfiguration("left_master_can_port"),
+    #             "auto_enable_arm_ctrl": True,
+    #             "gripper_exist": True,
+    #             "enable_mit_ctrl": LaunchConfiguration(
+    #                 "enable_master_mit_control_mode"
+    #             ),
+    #         }
+    #     ],
+    #     remappings=[
+    #         ("/robot/left_master/joint_cmd", "/robot/left/joint_cmd"),
+    #         ("/robot/left_master/status", "/master/status_left"),
+    #         ("/robot/left_master/ee_pose", "/master/end_pose_left"),
+    #         ("/robot/left_master/joint_state", "/master/joint_left"),
+    #     ],
+    # )
     left_controller_node = Node(
         package="robo_orchard_piper_ros2",
         executable="single_ctrl",
@@ -220,30 +220,30 @@ def generate_launch_description():
             ("/robot/left/joint_state", "/puppet/joint_left"),
         ],
     )
-    right_master_controller_node = Node(
-        package="robo_orchard_piper_ros2",
-        executable="single_ctrl",
-        name="robot_right_master_controller",
-        namespace="/robot/right_master",
-        output="screen",
-        emulate_tty=True,
-        parameters=[
-            {
-                "can_port": LaunchConfiguration("right_master_can_port"),
-                "auto_enable_arm_ctrl": True,
-                "gripper_exist": True,
-                "enable_mit_ctrl": LaunchConfiguration(
-                    "enable_master_mit_control_mode"
-                ),
-            }
-        ],
-        remappings=[
-            ("/robot/right_master/joint_cmd", "/robot/right/joint_cmd"),
-            ("/robot/right_master/status", "/master/status_right"),
-            ("/robot/right_master/ee_pose", "/master/end_pose_right"),
-            ("/robot/right_master/joint_state", "/master/joint_right"),
-        ],
-    )
+    # right_master_controller_node = Node(
+    #     package="robo_orchard_piper_ros2",
+    #     executable="single_ctrl",
+    #     name="robot_right_master_controller",
+    #     namespace="/robot/right_master",
+    #     output="screen",
+    #     emulate_tty=True,
+    #     parameters=[
+    #         {
+    #             "can_port": LaunchConfiguration("right_master_can_port"),
+    #             "auto_enable_arm_ctrl": True,
+    #             "gripper_exist": True,
+    #             "enable_mit_ctrl": LaunchConfiguration(
+    #                 "enable_master_mit_control_mode"
+    #             ),
+    #         }
+    #     ],
+    #     remappings=[
+    #         ("/robot/right_master/joint_cmd", "/robot/right/joint_cmd"),
+    #         ("/robot/right_master/status", "/master/status_right"),
+    #         ("/robot/right_master/ee_pose", "/master/end_pose_right"),
+    #         ("/robot/right_master/joint_state", "/master/joint_right"),
+    #     ],
+    # )
     right_controller_node = Node(
         package="robo_orchard_piper_ros2",
         executable="single_ctrl",
@@ -278,22 +278,22 @@ def generate_launch_description():
         [
             # Add the declared arguments
             left_algo_topic_arg,
-            left_master_can_port_arg,
+            # left_master_can_port_arg,
             left_slave_can_port_arg,
             right_algo_topic_arg,
-            right_master_can_port_arg,
+            # right_master_can_port_arg,
             right_slave_can_port_arg,
             enable_mit_control_mode_arg,
-            enable_master_mit_control_mode_arg,
+            # enable_master_mit_control_mode_arg,
             replay_time_s_arg,
             left_reset_joint_position_arg,
             right_reset_joint_position_arg,
             # Add the nodes to be launched
             left_takeover_muxer_node,
-            left_master_controller_node,
+            # left_master_controller_node,
             left_controller_node,
             right_takeover_muxer_node,
-            right_master_controller_node,
+            # right_master_controller_node,
             right_controller_node,
             left_aloha_orchestrator_node,
             right_aloha_orchestrator_node,

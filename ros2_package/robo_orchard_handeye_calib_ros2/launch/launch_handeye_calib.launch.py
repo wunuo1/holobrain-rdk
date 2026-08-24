@@ -69,6 +69,11 @@ def generate_launch_description():
                 "marker_frame": LaunchConfiguration("aruco_marker_frame_name"),
             }
         ],
+        # arguments=[
+        #     "--ros-args",
+        #     "--log-level",
+        #     "debug",
+        # ],
     )
     handeye_calib_node = Node(
         package="robo_orchard_handeye_calib_ros2",

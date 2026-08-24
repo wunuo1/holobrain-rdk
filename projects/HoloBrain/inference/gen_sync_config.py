@@ -67,9 +67,9 @@ def main():
             right_arm_control_topic="/right_algo_cmd",
             control_frequency=200.0,
         ),
-        server_url="http://localhost:6050/sem",
+        server_url="http://localhost:2000/holobrain",
         infer_frequency=3.0,
-        delay_horizon=32,
+        delay_horizon=0,
     )
 
     with open(

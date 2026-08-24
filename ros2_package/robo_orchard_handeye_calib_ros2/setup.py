@@ -42,7 +42,6 @@ setup(
     maintainer_email="yiwei.jin@horizon.auto",
     description="A ros2 package for robot hand-eye calibration.",
     license="Apache-2.0",
-    tests_require=["pytest"],
     entry_points={
         "console_scripts": [
             "robo_orchard_handeye_calib_node=robo_orchard_handeye_calib_ros2.node:main"

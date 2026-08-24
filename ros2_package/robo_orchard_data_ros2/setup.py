@@ -54,8 +54,6 @@ def set_manifest():
     manifest_file.write(
         f"""
 recursive-include {package_name} *.py
-recursive-exclude {package_name} *.pyc
-recursive-include resource *.json
 exclude resource/{package_name}
 """
     )
@@ -115,7 +113,6 @@ setup(
     maintainer_email="hongyu.xie@horizon.auto",
     description="The ros2 package of data.",
     license="Apache-2.0",
-    tests_require=["pytest"],
     entry_points={
         "console_scripts": [
             "mcap_recorder_service = robo_orchard_data_ros2.mcap.service_node:main",  # noqa: E501

@@ -30,15 +30,15 @@ help:
 	@echo "  show-args - Show arguments"
 
 install:
-	@$(MAKE) -C python/robo_orchard_core install $(INSTALL_OPTS)
-	@$(MAKE) -C python/robo_orchard_schemas install $(INSTALL_OPTS)
-	@$(MAKE) -C python/robo_orchard_lab install $(INSTALL_OPTS)
+# 	@$(MAKE) -C python/robo_orchard_core install $(INSTALL_OPTS)
+# 	@$(MAKE) -C python/robo_orchard_schemas install $(INSTALL_OPTS)
+# 	@$(MAKE) -C python/robo_orchard_lab install $(INSTALL_OPTS)
 	@$(MAKE) -C python/robo_orchard_inference_app install $(INSTALL_OPTS)
 
 install-editable:
-	@$(MAKE) -C python/robo_orchard_core install-editable $(INSTALL_OPTS)
-	@$(MAKE) -C python/robo_orchard_schemas install-editable $(INSTALL_OPTS)
-	@$(MAKE) -C python/robo_orchard_lab install-editable $(INSTALL_OPTS)
+# 	@$(MAKE) -C python/robo_orchard_core install-editable $(INSTALL_OPTS)
+# 	@$(MAKE) -C python/robo_orchard_schemas install-editable $(INSTALL_OPTS)
+# 	@$(MAKE) -C python/robo_orchard_lab install-editable $(INSTALL_OPTS)
 	@$(MAKE) -C python/robo_orchard_inference_app install-editable $(INSTALL_OPTS)
 
 dev-env:

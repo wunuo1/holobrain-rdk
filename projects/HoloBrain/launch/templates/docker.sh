@@ -22,6 +22,6 @@ docker run -itd \
     -e no_proxy="localhost,127.0.0.1" \
     -w /home/users/$USER \
     -v /dev:/dev \
-    -v ~/data:/data:rw \
-    -v ~/workspace/docker_env:/home/users/$USER:rw \
+    -v /root/VLA/holobrain/date:/data:rw \
+    -v /root/VLA/holobrain/RoboOrchard:/home/users/$USER:rw \
     horizonrobotics/holobrain:v0-ubuntu22.04-py3.10-ros-humble-torch2.8.0

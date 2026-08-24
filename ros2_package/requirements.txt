@@ -35,8 +35,10 @@ netifaces
 cbor2
 # robo_orchard_piper_ros2
 piper_sdk>=0.4.1
-scipy
-numpy
+scipy<1.14
+numpy==1.26.4
+opencv-python<4.11
+numpydantic<1.7
 # robo_orchard_wuji_glove_ros2
 wuji-sdk==2026.7.21
 # robo_orchard_teleop_ros2

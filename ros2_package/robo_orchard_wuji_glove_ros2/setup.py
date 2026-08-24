@@ -50,7 +50,6 @@ setup(
     maintainer_email="xuewu.lin@horizon.auto",
     description="Wuji Glove state publisher and Wuji Hand retargeting nodes.",
     license="Apache-2.0",
-    tests_require=["pytest"],
     entry_points={
         "console_scripts": [
             "wuji_glove_driver_node = "

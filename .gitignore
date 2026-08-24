@@ -172,3 +172,5 @@ compile_commands.json
 
 ## Compiled MATLAB
 *.mex*
+venv/
+log/
